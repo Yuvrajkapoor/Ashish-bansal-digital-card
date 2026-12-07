@@ -4,5 +4,20 @@
       "source": "/",
       "destination": "/Ashish-Bansal-Digital-Card.html"
     }
+  ],
+  "headers": [
+    {
+      "source": "/Ashish-Bansal.vcf",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/vcard; charset=utf-8"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "inline; filename=\"Ashish-Bansal.vcf\""
+        }
+      ]
+    }
   ]
 }
