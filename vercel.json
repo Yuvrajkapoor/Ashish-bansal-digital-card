@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/Ashish-Bansal-Digital-Card.html"
+    }
+  ]
+}
