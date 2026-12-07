@@ -37,11 +37,16 @@
       padding: 36px clamp(26px, 3.5vw, 46px); color: #fffdf7;
       background: linear-gradient(147deg, #244654, var(--ink) 64%);
     }
-    .portrait { position: relative; width: min(95%, 220px); aspect-ratio: 0.91; align-self: center; }
-    .portrait::before, .portrait img { border-radius: 130px 130px 3px 3px; }
-    .portrait::before { content: ""; position: absolute; inset: -6px 6px 6px -6px; border: 1px solid #c9a971; }
-    .portrait img { position: relative; display: block; width: 100%; height: 100%;
-      object-fit: cover; object-position: 50% 25%; background: #b7c9e3; }
+    .portrait {
+      width: min(100%, 228px); align-self: center;
+      padding: clamp(3px, 1vw, 7px); border: 1px solid #c9a971;
+    }
+    .portrait, .portrait img {
+      border-radius: 50% 50% 4px 4px / 42% 42% 4px 4px;
+    }
+    .portrait img {
+      display: block; width: 100%; height: auto; background: #b7c9e3;
+    }
     .role { display: flex; align-items: center; gap: 10px; margin-bottom: 12px;
       font-size: .72rem; font-weight: 700; letter-spacing: .17em; text-transform: uppercase; color: #e6cba0; }
     .role::before { content: ""; width: 26px; height: 1px; background: var(--gold); }
