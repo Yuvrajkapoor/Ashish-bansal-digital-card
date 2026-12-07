@@ -220,21 +220,15 @@
     const agent = navigator.userAgent;
     const appleMobile = /iPhone|iPad|iPod/.test(agent) ||
       (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    if (appleMobile && /Version\/[^ ]+.*Safari\//.test(agent)) {
+    if (appleMobile) {
       saveContact.href = '/Ashish-Bansal.vcf';
-    } else if (/Android/.test(agent) && /Chrome\//.test(agent) && !/; wv\)/.test(agent)) {
-      const fields = {
-        name: 'Ashish Bansal',
-        phone: byId('call').getAttribute('href').slice(4),
-        email: byId('email').getAttribute('href').slice(7),
-        company: 'Labour Laws India Associates Pvt. Ltd.',
-        job_title: 'Director',
-        browser_fallback_url: saveContact.href
-      };
-      const extras = Object.entries(fields).map(([key, value]) =>
-        'S.' + key + '=' + encodeURIComponent(value));
-      saveContact.href = ['intent:#Intent', 'action=android.intent.action.INSERT',
-        'type=vnd.android.cursor.dir/contact', ...extras, 'end'].join(';');
+    } else if (/Android/i.test(agent) || navigator.userAgentData?.platform === 'Android') {
+      saveContact.href = byId('call').href;
+      saveContact.addEventListener('click', () => {
+        byId('status').textContent = inHindi()
+          ? 'फ़ोन ऐप में नया संपर्क चुनें, नाम आशीष बंसल लिखें और सेव करें।'
+          : 'In the Phone app, choose Create new contact, enter Ashish Bansal and tap Save.';
+      });
     }
 
     language.addEventListener('click', () => {
