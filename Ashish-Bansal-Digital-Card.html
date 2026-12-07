@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#162f3b">
+  <meta name="description" content="Contact Ashish Bansal, Director of Labour Laws India Associates Pvt. Ltd.">
+  <title>Ashish Bansal | Labour Laws India</title>
+  <style>
+    :root {
+      --ink: #162f3b; --paper: #fffdf8; --gold: #d7b781;
+      --muted: #526069; --line: #dcdad0;
+      font-family: "DM Sans", system-ui, "Noto Sans Devanagari", sans-serif;
+      color: var(--ink); background: #edeae1; color-scheme: light;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; min-height: 100svh; display: grid; place-items: center;
+      padding: clamp(14px, 4vw, 60px);
+      background: radial-gradient(ellipse at 17% 12%, #faf8f1, transparent 58%), #edeae1;
+    }
+    h1, h2, p { margin: 0; }
+    a, button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
+    a { text-decoration: none; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 3px solid #aa621e; outline-offset: 3px; }
+    .symbols { position: absolute; width: 0; height: 0; overflow: hidden; }
+    .icon { width: 21px; height: 21px; flex: none; fill: none; stroke: currentColor;
+      stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+    .card {
+      width: min(100%, 950px); display: grid; grid-template-columns: 37% minmax(0, 1fr);
+      overflow: hidden; background: var(--paper); border: 1px solid #d8d5ca; border-radius: 18px;
+      box-shadow: 0 24px 70px -34px #263c4470, 0 2px 6px #263c440c;
+    }
+    .identity {
+      display: flex; flex-direction: column; justify-content: center; gap: 34px;
+      padding: 36px clamp(26px, 3.5vw, 46px); color: #fffdf7;
+      background: linear-gradient(147deg, #244654, var(--ink) 64%);
+    }
+    .portrait { position: relative; width: min(95%, 220px); aspect-ratio: 0.91; align-self: center; }
+    .portrait::before, .portrait img { border-radius: 130px 130px 3px 3px; }
+    .portrait::before { content: ""; position: absolute; inset: -6px 6px 6px -6px; border: 1px solid #c9a971; }
+    .portrait img { position: relative; display: block; width: 100%; height: 100%;
+      object-fit: cover; object-position: 50% 25%; background: #b7c9e3; }
+    .role { display: flex; align-items: center; gap: 10px; margin-bottom: 12px;
+      font-size: .72rem; font-weight: 700; letter-spacing: .17em; text-transform: uppercase; color: #e6cba0; }
+    .role::before { content: ""; width: 26px; height: 1px; background: var(--gold); }
+    h1 { font: 500 clamp(3.25rem, 5.5vw, 4.5rem)/.97 "Baskervville", Georgia, serif; letter-spacing: -.045em; }
+    h1 i { display: block; font-weight: 400; color: #efdbb9; }
+    .degree { margin-top: 18px; color: #d5e0e1; font-size: .86rem; line-height: 1.55; }
+    .details { min-width: 0; padding: clamp(26px, 4vw, 48px); }
+    .head, .brand, .tiles, .tile, .row, .controls, .utility, .qr-trigger, .foot { display: flex; align-items: center; }
+    .head, .foot { justify-content: space-between; gap: 12px; }
+    .brand { gap: 13px; }
+    .mark { display: grid; place-items: center; width: 45px; height: 49px;
+      border: 1px solid #b79a6a; border-radius: 14px 14px 2px 2px; color: #866131; }
+    .mark .icon { width: 29px; height: 29px; }
+    .wordmark { font: 600 clamp(1.42rem, 2.5vw, 2rem)/1.05 "Baskervville", Georgia, serif; letter-spacing: -.035em; }
+    .suffix { display: block; margin-top: 5px; font: 600 .65rem/1.4 system-ui, sans-serif;
+      letter-spacing: .17em; text-transform: uppercase; }
+    .language { flex: none; border: 1px solid var(--line); border-radius: 20px; background: transparent;
+      padding: 4px 12px; min-height: 44px; font-size: .81rem; }
+    .practice { margin: 22px 0 24px; color: var(--muted); font-size: .95rem; line-height: 1.5; }
+    .tiles { gap: 10px; }
+    .tile { flex: 1 1 0; min-width: 0; gap: 10px; padding: 15px 12px;
+      border: 1px solid #cdd6d7; border-radius: 9px; background: #eef3f4; }
+    .tile.wa { background: #eaf3ed; border-color: #c7d9cf; color: #20543e; }
+    .tile strong, .tile small { display: block; }
+    .tile strong { font-size: .95rem; }
+    .tile small { margin-top: 3px; font-size: .79rem; line-height: 1.4; }
+    .links { margin: 16px 0 22px; border-top: 1px solid var(--line); }
+    .row { gap: 15px; min-height: 64px; padding: 9px 3px; border-bottom: 1px solid var(--line); }
+    .row > span { min-width: 0; }
+    .label { display: block; color: var(--muted); font-size: .67rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .12em; }
+    .value { display: block; margin-top: 2px; font-weight: 550; font-size: .97rem; overflow-wrap: anywhere; }
+    .arrow { margin-left: auto; width: 15px; height: 15px; color: #667578; }
+    .foot { flex-wrap: wrap; }
+    .controls { gap: 8px; flex-wrap: wrap; }
+    .utility, .qr-trigger { justify-content: center; gap: 7px; border: 1px solid var(--line);
+      border-radius: 7px; min-height: 44px; padding: 9px 12px; background: transparent;
+      font-size: .85rem; font-weight: 650; }
+    .utility .icon { width: 17px; height: 17px; }
+    .save { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .qr-trigger { border: 0; padding: 0; background: transparent; color: var(--muted); font-size: .73rem; }
+    .qr-trigger img { width: 71px; height: 71px; border: 1px solid var(--line); border-radius: 4px; }
+    .qr-trigger img, .big-qr { image-rendering: pixelated; }
+    dialog { width: min(360px, calc(100% - 32px)); padding: 24px; text-align: center; color: var(--ink);
+      background: var(--paper); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 14px 70px #162f3b48; }
+    dialog::backdrop { background: #10252fd6; }
+    dialog h2 { font: 600 1.45rem/1.3 "Baskervville", Georgia, serif; }
+    .big-qr { display: block; width: min(100%, 276px); margin: 18px auto; }
+    dialog textarea { width: 100%; margin: 16px 0; padding: 10px; resize: vertical; font: inherit; }
+    dialog .utility { margin: auto; }
+    .status { color: var(--muted); font-size: .8rem; }
+    .status:not(:empty) { margin-top: 10px; }
+    :lang(hi) h1 { line-height: 1.16; letter-spacing: -.025em; }
+    :lang(hi) .role, :lang(hi) .label { letter-spacing: normal; }
+    @media (hover: hover) {
+      .tile:hover, .row:hover, .utility:hover, .language:hover, .qr-trigger:hover { filter: brightness(.95); }
+      .row:hover .value { text-decoration: underline; text-underline-offset: 3px; }
+    }
+    @media (max-width: 730px) {
+      body { padding: 16px; }
+      .card { max-width: 515px; grid-template-columns: 1fr; }
+      .identity { display: grid; grid-template-columns: minmax(0, 1fr) 31%; align-items: center;
+        gap: 14px; padding: 28px; }
+      .portrait { grid-area: 1 / 2; width: 100%; }
+      .intro { grid-area: 1 / 1; }
+      h1 { font-size: clamp(2.55rem, 9vw, 3.4rem); }
+      .role { margin-bottom: 8px; }
+      .degree { margin-top: 10px; font-size: .78rem; }
+      .details { padding: 24px; }
+      .practice { margin: 16px 0; }
+    }
+    @media (max-width: 420px) {
+      body { padding: 9px; }
+      .identity { padding: 23px 20px; }
+      .details { padding: 21px 17px; }
+      .brand { gap: 9px; }
+      .mark { width: 36px; height: 40px; }
+      .tile { flex-direction: column; align-items: flex-start; gap: 5px; padding: 11px; }
+      .foot { row-gap: 14px; }
+      .qr-trigger span { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="scales" viewBox="0 0 24 24"><path d="M12 3v17M7 21h10M3 7l9-2 9 2M5 7l-3 7h6L5 7zm14 0-3 7h6l-3-7zM2 14q3 4 6 0m8 0q3 4 6 0"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><path d="M5 3h3l2 5-2 2a14 14 0 0 0 6 6l2-2 5 2v3a2 2 0 0 1-2 2C10 21 3 14 3 5a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="chat" viewBox="0 0 24 24"><path d="M21 11.8a9 9 0 0 1-13.1 8L3 21l1.2-4.7A9 9 0 1 1 21 11.8z"/><path d="M8 7.8c.3-.6 1.1-.7 1.4-.1l1 1.8-.9 1c.8 1.6 1.9 2.7 3.6 3.4l1-1 1.9.9c.5.3.5 1 .1 1.5-.7.9-1.8 1.1-3 .7-2.7-1-5-3.3-5.7-5.7-.3-1.1 0-1.9.6-2.5z"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+    <symbol id="save" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m3-12v6m-3-3h6"/></symbol>
+    <symbol id="share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.7 7.6-4.4M8.2 13.3l7.6 4.4"/></symbol>
+  </svg>
+
+  <main class="card" aria-labelledby="name">
+    <section class="identity" aria-labelledby="name">
+      <div class="portrait"><img width="340" height="358" alt="Ashish Bansal" src="data:image/avif;base64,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"></div>
+      <div class="intro">
+        <p class="role" data-hi="निदेशक">Director</p>
+        <h1 id="name"><span data-hi="आशीष">Ashish</span> <i data-hi="बंसल">Bansal</i></h1>
+        <p class="degree" data-hi="विधि स्नातक, दिल्ली विश्वविद्यालय">Law Graduate, Delhi University</p>
+      </div>
+    </section>
+    <section class="details" aria-labelledby="company">
+      <header class="head">
+        <div class="brand">
+          <span class="mark"><svg class="icon" aria-hidden="true"><use href="#scales"/></svg></span>
+          <h2 id="company" class="wordmark" lang="en">Labour Laws India<span class="suffix">Associates Pvt. Ltd.</span></h2>
+        </div>
+        <button type="button" class="language" id="language" lang="hi">हिन्दी</button>
+      </header>
+      <p class="practice" data-hi="ईपीएफ, ईएसआईसी, पॉश और पेरोल अनुपालन">EPF, ESIC, POSH &amp; payroll compliance</p>
+      <div class="tiles">
+        <a class="tile" id="call" href="tel:+919711021000">
+          <svg class="icon" aria-hidden="true"><use href="#phone"/></svg>
+          <span><strong data-hi="कॉल करें">Call</strong><small>+91 97110 21000</small></span>
+        </a>
+        <a class="tile wa" id="whatsapp" href="https://wa.me/919711021000" target="_blank" rel="noopener noreferrer">
+          <svg class="icon" aria-hidden="true"><use href="#chat"/></svg>
+          <span><strong>WhatsApp</strong><small data-hi="चैट खोलें">Open chat</small></span>
+        </a>
+      </div>
+      <div class="links">
+        <a class="row" id="email" href="mailto:labourlawsindia@gmail.com">
+          <svg class="icon" aria-hidden="true"><use href="#mail"/></svg>
+          <span><span class="label" data-hi="ईमेल">Email</span><span class="value">labourlawsindia@gmail.com</span></span>
+          <svg class="icon arrow" aria-hidden="true"><use href="#out"/></svg>
+        </a>
+        <a class="row" id="website" href="https://www.labourlawsindia.co.in/" target="_blank" rel="noopener noreferrer">
+          <svg class="icon" aria-hidden="true"><use href="#globe"/></svg>
+          <span><span class="label" data-hi="वेबसाइट">Website</span><span class="value">www.labourlawsindia.co.in</span></span>
+          <svg class="icon arrow" aria-hidden="true"><use href="#out"/></svg>
+        </a>
+      </div>
+      <div class="foot">
+        <div class="controls">
+          <a class="utility save" download="Ashish-Bansal.vcf" href="data:text/vcard;charset=utf-8,BEGIN%3AVCARD%0D%0AVERSION%3A3.0%0D%0AN%3ABansal%3BAshish%3B%3B%3B%0D%0AFN%3AAshish%20Bansal%0D%0AORG%3ALabour%20Laws%20India%20Associates%20Pvt.%20Ltd.%0D%0ATITLE%3ADirector%0D%0ATEL%3BTYPE%3DCELL%3A%2B919711021000%0D%0AEMAIL%3BTYPE%3DWORK%3Alabourlawsindia%40gmail.com%0D%0AURL%3Ahttps%3A%2F%2Fwww.labourlawsindia.co.in%2F%0D%0AEND%3AVCARD%0D%0A">
+            <svg class="icon" aria-hidden="true"><use href="#save"/></svg><span data-hi="संपर्क सेव करें">Save contact</span>
+          </a>
+          <button type="button" class="utility" id="shareCard">
+            <svg class="icon" aria-hidden="true"><use href="#share"/></svg><span data-hi="साझा करें">Share</span>
+          </button>
+        </div>
+        <button type="button" class="qr-trigger" id="showQR" aria-haspopup="dialog" aria-label="Enlarge contact QR code">
+          <img id="qr" width="64" height="64" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEUAAABFAQAAAAA09haEAAACh0lEQVR42o3S20uTYRzA8d/zvM87Tc05Q2PDI9NEYZKSTWvaCgcF0jRJsmwmZSDl6cJ866ZXOqkL6WzQhR3WRXYREmkXDk+BFpOo1IRm01lq07lN9/q+O7kuorsu+lx9/4AvCsIfHgx//avAGXdLFNx5Sc0gfqkmJ2JoJV2KA83KldZPF9YAA8o3dpJJAAx+85jus4UFQrHFstqyskhAzlQ1AMByLgRdt5VNk2mXBcJlfsxS/9SpgNDIiEvmJXEAGx1cparewTMEfS2/OSBVBiYhmAiWhfAWr4D9jxtfQKzVDOA8OhYv3ZY6zCCvkNMRXRFShFHAGkpMQ+IHJ7C7eLze0V9xFnDErwnfu4tyIxAuTOmnDGiTJWhXXXT+4uA8S7XQ4h6J7VVSM6ZWl9dKMwzZLHAehbUr6hjP4EBsWKFSdbgFcIRuwCWYTXIAt+we7p6iwxmMDXTD4tZMEwAnan1EdKMUQ13ZgC+aAxrXVSx8b7B8SxuaZXFofHJSckzfDgA/aa8XSYcxg7xZ1OkqR7lEQbznjtj2ScKUGzgwq0d+OmWGBf6gvVtfsGAUkHePLGc944PBhn1FtN0sSRkEgj3TczU/rr1PRq6Y9qrq0JQeDXg8WNubuzotYLgxrtB33vGyJLDUON4FvX37wRmpe9mWa5UKONyRp+eQ9C4Q75PXp1Szc5W1wPN7t+jtkjSGBOLdbYJ2Tg4QOBP1JkGxWCeAnzopqjZlJjDgqh6NOW5ntQLFZLg2n/Lihz4UXMvbvlszsn4dORX3n/sMh2LlOOQtnS+3+RJYcJdOZVPnR4hAYDORm57pH2EJ0NrmkkFpHABv4YZLn6nFDNWUHlkgmSiUUeg/T/wNtNsLEJDRvRIAAAAASUVORK5CYII="><span data-hi="स्कैन करें">Scan to save</span>
+        </button>
+      </div>
+      <p class="status" id="status" role="status"></p>
+    </section>
+  </main>
+
+  <dialog id="qrDialog" aria-labelledby="qrTitle">
+    <h2 id="qrTitle" data-hi="संपर्क सेव करने के लिए स्कैन करें">Scan to save contact</h2>
+    <img class="big-qr" id="largeQR" alt="Ashish Bansal QR">
+    <form method="dialog"><button class="utility" data-hi="बंद करें">Close</button></form>
+  </dialog>
+  <dialog id="shareDialog" aria-labelledby="shareTitle">
+    <h2 id="shareTitle" data-hi="साझा करने के लिए कॉपी करें">Copy to share</h2>
+    <textarea id="shareText" aria-labelledby="shareTitle" rows="5" readonly></textarea>
+    <form method="dialog"><button class="utility" data-hi="बंद करें">Close</button></form>
+  </dialog>
+
+  <script>
+    const byId = id => document.getElementById(id);
+    const language = byId('language');
+    const labels = [...document.querySelectorAll('[data-hi]')];
+    const english = labels.map(label => label.textContent);
+    const inHindi = () => document.documentElement.lang === 'hi';
+
+    language.addEventListener('click', () => {
+      const hindi = !inHindi();
+      document.documentElement.lang = hindi ? 'hi' : 'en';
+      labels.forEach((label, i) => { label.textContent = hindi ? label.dataset.hi : english[i]; });
+      language.textContent = hindi ? 'English' : 'हिन्दी';
+      language.lang = hindi ? 'en' : 'hi';
+      byId('showQR').setAttribute('aria-label', hindi ? 'संपर्क का QR कोड बड़ा करें' : 'Enlarge contact QR code');
+      byId('status').textContent = '';
+    });
+
+    byId('largeQR').src = byId('qr').src;
+    byId('showQR').addEventListener('click', () => byId('qrDialog').showModal());
+    byId('shareCard').addEventListener('click', async () => {
+      const hosted = /^https?:$/.test(location.protocol) &&
+        !['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+      const title = 'Ashish Bansal | Labour Laws India';
+      const text = ['Ashish Bansal, Director', 'Labour Laws India Associates Pvt. Ltd.',
+        byId('call').querySelector('small').textContent, byId('email').href.slice(7),
+        byId('website').href, byId('whatsapp').href].join('\n');
+      const data = hosted ? { title, text, url: location.href.split('#')[0] } : { title, text };
+      if (navigator.share) {
+        try { await navigator.share(data); return; }
+        catch (err) { if (err.name === 'AbortError') return; }
+      }
+      const copy = hosted ? data.url : text;
+      try {
+        await navigator.clipboard.writeText(copy);
+        byId('status').textContent = inHindi() ? 'कॉपी हो गया।' : (hosted ? 'Card link copied.' : 'Contact details copied.');
+      } catch {
+        byId('shareText').value = copy;
+        byId('shareDialog').showModal();
+        byId('shareText').focus();
+        byId('shareText').select();
+      }
+    });
+  </script>
+</body>
+</html>
