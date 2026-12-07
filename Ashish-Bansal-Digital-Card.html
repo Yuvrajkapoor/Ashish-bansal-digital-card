@@ -183,7 +183,7 @@
       </div>
       <div class="foot">
         <div class="controls">
-          <a class="utility save" download="Ashish-Bansal.vcf" href="data:text/vcard;charset=utf-8,BEGIN%3AVCARD%0D%0AVERSION%3A3.0%0D%0AN%3ABansal%3BAshish%3B%3B%3B%0D%0AFN%3AAshish%20Bansal%0D%0AORG%3ALabour%20Laws%20India%20Associates%20Pvt.%20Ltd.%0D%0ATITLE%3ADirector%0D%0ATEL%3BTYPE%3DCELL%3A%2B919711021000%0D%0AEMAIL%3BTYPE%3DWORK%3Alabourlawsindia%40gmail.com%0D%0AURL%3Ahttps%3A%2F%2Fwww.labourlawsindia.co.in%2F%0D%0AEND%3AVCARD%0D%0A">
+          <a class="utility save" id="saveContact" href="https://contacts.google.com/new?givenname=Ashish&amp;familyname=Bansal&amp;phone=%2B919711021000&amp;email=labourlawsindia%40gmail.com">
             <svg class="icon" aria-hidden="true"><use href="#save"/></svg><span data-hi="संपर्क सेव करें">Save contact</span>
           </a>
           <button type="button" class="utility" id="shareCard">
@@ -215,6 +215,27 @@
     const labels = [...document.querySelectorAll('[data-hi]')];
     const english = labels.map(label => label.textContent);
     const inHindi = () => document.documentElement.lang === 'hi';
+
+    const saveContact = byId('saveContact');
+    const agent = navigator.userAgent;
+    const appleMobile = /iPhone|iPad|iPod/.test(agent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (appleMobile && /Version\/[^ ]+.*Safari\//.test(agent)) {
+      saveContact.href = '/Ashish-Bansal.vcf';
+    } else if (/Android/.test(agent) && /Chrome\//.test(agent) && !/; wv\)/.test(agent)) {
+      const fields = {
+        name: 'Ashish Bansal',
+        phone: byId('call').getAttribute('href').slice(4),
+        email: byId('email').getAttribute('href').slice(7),
+        company: 'Labour Laws India Associates Pvt. Ltd.',
+        job_title: 'Director',
+        browser_fallback_url: saveContact.href
+      };
+      const extras = Object.entries(fields).map(([key, value]) =>
+        'S.' + key + '=' + encodeURIComponent(value));
+      saveContact.href = ['intent:#Intent', 'action=android.intent.action.INSERT',
+        'type=vnd.android.cursor.dir/contact', ...extras, 'end'].join(';');
+    }
 
     language.addEventListener('click', () => {
       const hindi = !inHindi();
